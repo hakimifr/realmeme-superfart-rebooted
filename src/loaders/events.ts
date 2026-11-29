@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Client, ClientEvents } from "discord.js";
-import { EVENTS_DIR } from "../config/paths.js";
+import { EVENTS_DIR, MODULE_EXT } from "../config/paths.js";
 import type { BotEvent } from "../types/bot.js";
 
 function isBotEvent(value: unknown): value is BotEvent<keyof ClientEvents> {
@@ -34,7 +34,12 @@ function registerEvent<K extends keyof ClientEvents>(
 export async function loadEvents(client: Client): Promise<void> {
   const entries = fs
     .readdirSync(EVENTS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(MODULE_EXT) &&
+        !entry.name.endsWith(".d.ts"),
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
 
   for (const entry of entries) {

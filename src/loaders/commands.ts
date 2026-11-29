@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Collection } from "discord.js";
-import { COMMANDS_DIR } from "../config/paths.js";
+import { COMMANDS_DIR, MODULE_EXT } from "../config/paths.js";
 import type { SlashCommand } from "../types/bot.js";
 
 function isSlashCommand(value: unknown): value is SlashCommand {
@@ -22,7 +22,12 @@ export async function loadCommands(): Promise<Collection<string, SlashCommand>> 
   const commands = new Collection<string, SlashCommand>();
   const entries = fs
     .readdirSync(COMMANDS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(MODULE_EXT) &&
+        !entry.name.endsWith(".d.ts"),
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
 
   for (const entry of entries) {

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Collection } from "discord.js";
-import { MESSAGES_DIR } from "../config/paths.js";
+import { MESSAGES_DIR, MODULE_EXT } from "../config/paths.js";
 import type { MessageHandler } from "../types/bot.js";
 
 function isMessageHandler(value: unknown): value is MessageHandler {
@@ -20,7 +20,12 @@ export async function loadMessageHandlers(): Promise<
   const handlers = new Collection<string, MessageHandler>();
   const entries = fs
     .readdirSync(MESSAGES_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(MODULE_EXT) &&
+        !entry.name.endsWith(".d.ts"),
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
 
   for (const entry of entries) {

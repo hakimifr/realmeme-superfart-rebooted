@@ -5,6 +5,6 @@ This is a community-driven Discord bot project, originally inspired by the (now 
 ## Self Hosting
 
 Yes you can, I don't recommend you doing so as this is a community-focused bot (which is dedicated to [r/realme Community](https://discord.gg/MkpFgNuaYu)), but here are a few simple steps:
-1. Run `npm install`
+1. Run `bun install`
 2. Put your API Tokens/Keys/IDs in `.env` (I've explained what you should put in the file via the file itself)
-3. Run `npm run build` and `npm start` to start the bot, and `npm run deploy` (or `npm run undeploy`) to manage guild slash commands.
+3. Run `bun start` to start the bot, and `bun run deploy` (or `bun run undeploy`) to manage guild slash commands.
